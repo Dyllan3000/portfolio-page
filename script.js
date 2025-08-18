@@ -10,12 +10,15 @@ const projects = [
     tech: ["React", "Firebase Auth", "Firestore", "Node.js"],
     links: { code: "#", live: "#" }
   },
+
   {
     title: "Stretch-Rx",
-    description:
-      "Injury recovery site with categorized routines and responsive design; planning user plans.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    links: { code: "#", live: "#" }
+    description: "Single-page stretch library with search, filters, images, and favorites (localStorage).",
+    tech: ["HTML", "CSS", "JavaScript", "JSON"],
+    links: {
+      live: "https://Dyllan3000.github.io/StretchRx/",
+      code: "https://github.com/Dyllan3000/StretchRx"
+    }
   },
   {
     title: "Percepta",
@@ -38,6 +41,8 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     links: { code: "#", live: "#" }
   }
+
+  
 ];
 
 function tagList(tech) {
@@ -60,10 +65,25 @@ function projectCard(p) {
 
 function displayProjects() {
   const container = document.getElementById("project-list");
-  container.innerHTML = projects.map(projectCard).join("");
+
+  projects.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.innerHTML = `
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      ${p.tech ? `<p class="meta">${p.tech.join(" • ")}</p>` : ""}
+      <div class="actions">
+        ${p.links?.live ? `<a class="btn" href="${p.links.live}" target="_blank" rel="noopener">Live</a>` : ""}
+        ${p.links?.code ? `<a class="btn btn-ghost" href="${p.links.code}" target="_blank" rel="noopener">Code</a>` : ""}
+        ${p.link && !p.links ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View</a>` : ""}
+        ${p.code && !p.links ? `<a class="btn btn-ghost" href="${p.code}" target="_blank" rel="noopener">Code</a>` : ""}
+      </div>
+    `;
+    container.appendChild(card);
+  });
 }
 
-window.addEventListener("load", displayProjects);
 
 // Mobile nav toggle
 document.querySelector(".nav-toggle").addEventListener("click", () => {
